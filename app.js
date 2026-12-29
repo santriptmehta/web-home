@@ -127,6 +127,7 @@ const MUSIC = (function music() {
   const FILE = 'media/song.mp3';
   const VIDEO = 'vUw0fWWWP1Y'; // Justice - Flower In A Hurricane, the audio upload on the Justice channel
   const VOLUME = 0.6, FADE_IN_MS = 8000, FADE_OUT_MS = 600;
+  const START_AT = 60; // seconds into the song where it starts playing
   const btn = $('#music-btn');
   let backend = null, started = false, playing = false;
   let muted = localStorage.getItem('music') === 'off';
@@ -144,6 +145,7 @@ const MUSIC = (function music() {
     const a = new Audio(FILE);
     a.preload = 'auto';
     a.volume = 0;
+    a.currentTime = START_AT;
     let timer = null;
     function fadeTo(target, ms, then) {
       clearInterval(timer);
@@ -185,7 +187,7 @@ const MUSIC = (function music() {
     window.onYouTubeIframeAPIReady = () => {
       player = new YT.Player('yt-player', {
         width: 300, height: 200, videoId: VIDEO,
-        playerVars: { playsinline: 1, rel: 0 },
+        playerVars: { playsinline: 1, rel: 0, start: START_AT },
         events: {
           onReady: () => { ready = true; start(); },
           onStateChange: (e) => {
