@@ -117,7 +117,8 @@ const JOKES = [
 /* ---------------- MUSIC ---------------- */
 // Music is on by default and fades in slowly. The top-bar button mutes it and remembers the choice.
 // It plays media/song.mp3 when that file exists: your own copy of the song. This repo does not ship one.
-// Without the file it plays the song through YouTube's own player, in a small box.
+// Without the file it plays the song through YouTube's own player. The player is kept off screen,
+// so only the sound is there. YouTube's rules for embedded players ask for a visible player.
 // YouTube refuses music when the page address is a bare number such as 127.0.0.1.
 // It plays from http://localhost:8080 and from a real site address.
 // Browsers block sound until the visitor's first click or key press. The page asks for nothing:
@@ -126,7 +127,7 @@ const MUSIC = (function music() {
   const FILE = 'media/song.mp3';
   const VIDEO = 'vUw0fWWWP1Y'; // Justice - Flower In A Hurricane, the audio upload on the Justice channel
   const VOLUME = 0.6, FADE_IN_MS = 8000, FADE_OUT_MS = 600;
-  const btn = $('#music-btn'), box = $('#music');
+  const btn = $('#music-btn');
   let backend = null, started = false, playing = false;
   let muted = localStorage.getItem('music') === 'off';
 
@@ -134,7 +135,6 @@ const MUSIC = (function music() {
     btn.textContent = muted ? '🔇' : '🔊';
     btn.title = muted ? 'Turn the music on' : 'Mute the music';
     btn.classList.toggle('playing', playing && !muted);
-    box.classList.toggle('open', Boolean(backend && backend.usesBox) && !muted);
   }
   const setPlaying = (p) => { playing = p; if (p) started = true; show(); };
   const start = () => { if (!muted && backend) backend.start(); };
@@ -157,7 +157,6 @@ const MUSIC = (function music() {
     a.addEventListener('playing', () => setPlaying(true));
     a.addEventListener('pause', () => setPlaying(false));
     return {
-      usesBox: false,
       start() {
         if (!a.paused) return fadeTo(VOLUME, FADE_IN_MS); // it was fading out: turn it back up
         clearInterval(timer);
@@ -205,7 +204,6 @@ const MUSIC = (function music() {
     s.async = true;
     document.head.appendChild(s);
     return {
-      usesBox: true,
       start() {
         if (!ready) return;
         if (playing) return fadeTo(VOLUME, FADE_IN_MS); // it was fading out: turn it back up
@@ -237,7 +235,7 @@ const MUSIC = (function music() {
   const touches = ['click', 'keydown', 'touchend'];
   const firstTouch = (e) => {
     if (started) return touches.forEach((n) => removeEventListener(n, firstTouch, true));
-    if (e.target instanceof Element && e.target.closest('#music-btn, #music')) return;
+    if (e.target instanceof Element && e.target.closest('#music-btn')) return;
     start();
   };
   touches.forEach((n) => addEventListener(n, firstTouch, true));

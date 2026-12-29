@@ -7,7 +7,7 @@
   <meta name="description" content="Santript Mehta, Software Engineer at Amazon. Runs on tea, agents and overthinking." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=11" />
 </head>
 <body>
 
@@ -40,8 +40,8 @@
   <!-- ============ BIG BANNER ("Mission passed" / "Wasted") ============ -->
   <div id="banner" aria-live="polite"><div><div class="b-title"></div><div class="b-sub"></div></div></div>
 
-  <!-- ============ MUSIC (YouTube player, used only when media/song.mp3 is missing) ============ -->
-  <div id="music" class="music"><div id="yt-player"></div></div>
+  <!-- ============ MUSIC (YouTube player, kept off screen; used only when media/song.mp3 is missing) ============ -->
+  <div id="music" class="music" aria-hidden="true"><div id="yt-player"></div></div>
 
   <!-- ============ WANTED LEVEL (bug game) ============ -->
   <div id="bug-hud" title="Squash the bugs crawling around. Click here to call more.">Wanted <span id="wanted">☆☆☆☆☆</span> 🐞 <b id="bug-count">0</b></div>
@@ -279,6 +279,6 @@
 
   <div id="toast"></div>
   <canvas id="matrix"></canvas>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
