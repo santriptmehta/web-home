@@ -7,14 +7,29 @@
   <meta name="description" content="Santript Mehta, Software Engineer at Amazon. Runs on tea, agents and overthinking." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
 
   <!-- ============ BOOT SCREEN ============ -->
   <div id="boot">
     <pre id="boot-log"></pre>
+    <div id="boot-enter" hidden>
+      <button id="enter-music" class="boot-btn primary">🎵 Enter with music</button>
+      <button id="enter-quiet" class="boot-btn">🔇 Enter quietly</button>
+    </div>
     <button id="skip-boot">skip --force ⏭</button>
+  </div>
+
+  <!-- ============ MUSIC (official YouTube player) ============ -->
+  <div id="music" class="music">
+    <div class="music-bar">
+      <span>🎵</span>
+      <a href="https://www.youtube.com/watch?v=5dPwBWvmcbQ" target="_blank" rel="noopener" title="Open on YouTube">Justice · Flower In A Hurricane</a>
+      <button id="music-toggle" title="Play or pause" aria-label="Play or pause the song">▶</button>
+      <button id="music-close" title="Stop and hide" aria-label="Stop the song and hide the player">✕</button>
+    </div>
+    <div class="music-body"><div id="yt-player"></div></div>
   </div>
 
   <!-- ============ BUG GAME HUD ============ -->
@@ -240,6 +255,6 @@
 
   <div id="toast"></div>
   <canvas id="matrix"></canvas>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

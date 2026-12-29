@@ -104,6 +104,69 @@ const JOKES = [
   'Debugging: being the detective in a crime movie where you are also the murderer. 🕵️',
 ];
 
+/* ---------------- MUSIC ---------------- */
+// Plays the official YouTube video in a small visible player. The song file is not copied into this site.
+// Browsers block sound until the visitor clicks, so the song starts on the boot-screen button or the first click.
+const MUSIC = (function music() {
+  const VIDEO = '5dPwBWvmcbQ'; // Justice - Flower In A Hurricane, from the Justice channel
+  const box = $('#music'), btn = $('#music-toggle');
+  let player = null, loading = false, ready = false, wantPlay = false, playing = false;
+  const wanted = () => localStorage.getItem('music') !== 'off';
+
+  function make() {
+    player = new YT.Player('yt-player', {
+      width: 240, height: 200, videoId: VIDEO,
+      host: 'https://www.youtube-nocookie.com',
+      playerVars: { playsinline: 1, rel: 0 },
+      events: {
+        onReady: () => { ready = true; if (wantPlay) player.playVideo(); },
+        onStateChange: (e) => {
+          playing = e.data === YT.PlayerState.PLAYING;
+          btn.textContent = playing ? '⏸' : '▶';
+          box.classList.toggle('playing', playing);
+        },
+        onError: () => toast('🎵 The song cannot play here. Use the link to open it on YouTube.'),
+      },
+    });
+  }
+  function load() {
+    if (loading) return;
+    loading = true;
+    if (window.YT && window.YT.Player) return make();
+    window.onYouTubeIframeAPIReady = make;
+    const s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    s.onerror = () => toast('🎵 Could not reach YouTube. No music this time.');
+    document.head.appendChild(s);
+  }
+  function play() {
+    wantPlay = true;
+    localStorage.setItem('music', 'on');
+    box.classList.add('open');
+    if (ready) player.playVideo(); else load();
+  }
+  function pause() { wantPlay = false; if (ready) player.pauseVideo(); }
+  // Close the player and remember it, so the song does not start by itself next visit.
+  function off() { pause(); localStorage.setItem('music', 'off'); box.classList.remove('open'); }
+  function startOnFirstClick() {
+    if (!wanted()) return;
+    const done = () => { removeEventListener('click', go, true); removeEventListener('keydown', go, true); };
+    const go = (e) => {
+      done();
+      // A click on the music box itself is handled by its own buttons.
+      if (!(e.target instanceof Element && e.target.closest('#music'))) play();
+    };
+    addEventListener('click', go, true);
+    addEventListener('keydown', go, true);
+    setTimeout(() => { if (!playing && !wantPlay) toast('🎵 Click anywhere to start the music'); }, 1500);
+  }
+
+  btn.onclick = () => (playing ? pause() : play());
+  $('#music-close').onclick = off;
+  if (wanted()) { box.classList.add('open'); load(); }
+  return { play, off, wanted, startOnFirstClick };
+})();
+
 /* ---------------- BOOT ---------------- */
 (function boot() {
   const lines = [
@@ -115,6 +178,7 @@ const JOKES = [
     '[ WARN ] 3 bugs found. Assigned to subagents.',
     '[  OK  ] Compiling personality.kt',
     '[  OK  ] Injecting humor via Hilt',
+    '[  OK  ] Loading soundtrack: Justice - Flower In A Hurricane 🎵',
     '[  OK  ] Reached target: Portfolio',
     '',
     'Welcome, guest. Booting santript.dev v2.0 🚀',
@@ -123,15 +187,20 @@ const JOKES = [
   const box = $('#boot');
   let i = 0;
   const finish = () => { box.classList.add('done'); setTimeout(() => box.remove(), 700); };
-  if (sessionStorage.getItem('booted2') || reduced) return finish();
-  sessionStorage.setItem('booted2', '1');
+  // No boot screen this time, so there is no click yet. The song starts on the first click instead.
+  if (sessionStorage.getItem('booted3') || reduced) { finish(); MUSIC.startOnFirstClick(); return; }
+  sessionStorage.setItem('booted3', '1');
+  const skip = $('#skip-boot');
   const tick = () => {
-    if (i >= lines.length) return setTimeout(finish, 500);
+    // The boot screen ends on two buttons. Browsers only allow sound after a click, and this is that click.
+    if (i >= lines.length) { $('#boot-enter').hidden = false; skip.hidden = true; return; }
     log.textContent += lines[i++] + '\n';
     setTimeout(tick, 180 + Math.random() * 160);
   };
   tick();
-  $('#skip-boot').onclick = finish;
+  $('#enter-music').onclick = () => { MUSIC.play(); finish(); };
+  $('#enter-quiet').onclick = () => { MUSIC.off(); finish(); };
+  skip.onclick = () => { if (MUSIC.wanted()) MUSIC.play(); finish(); };
 })();
 
 /* ---------------- TYPER ---------------- */
