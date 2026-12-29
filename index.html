@@ -1,664 +1,285 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
-    <link rel="icon" type="image/png" href="./media/my_img.png">
-    <title>Santript Mehta || Agent 35</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santript Mehta VI · Portfolio</title>
+  <meta name="description" content="Santript Mehta, Software Engineer at Amazon. Runs on tea, agents and overthinking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=9" />
 </head>
 <body>
-   
-    <link href='https://fonts.googleapis.com/css?family=Lato:300,400,700' rel='stylesheet' type='text/css'>
-        <div id='stars1'></div>
-        <div id='stars2'></div>
-        <div id='stars3'></div>
-        
 
-    <!--Hero Section-->
-    <section id="hero">
-        <div class="hero container">
-            <div class="left">
-                <div>
-                    <h1>👋 Hey there! I’m</h1>
-                    
-                    <div class="animate__animated animate__pulse animate__slower animate__infinite">
-                        <h3>Santript Mehta</h3>
-                    </div>
-                    <h2>Software Engineer at Amazon<br>
-                        Focusing on problem solving,<br> exploring new technologies or might be any new skill.<br>
-                    </h2>
-                    <a href="https://drive.google.com/file/d/15v4RLA3NLPB5BwJ_zF2w8hc4GsY-wbCn/view?usp=sharing" target="_blank" type="button" class="cta"><span class="translate">Resume</span></a>
+  <!-- One palm tree drawing, reused in the hero. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="palm" viewBox="0 0 200 320">
+      <path d="M100 320C96 240 112 170 104 100" fill="none" stroke-width="9" stroke-linecap="round" />
+      <path d="M104 100Q50 70 6 120Q58 92 104 100Z" />
+      <path d="M104 100Q60 30 14 40Q66 52 104 100Z" />
+      <path d="M104 100Q96 30 60 6Q100 36 104 100Z" />
+      <path d="M104 100Q116 34 150 8Q112 40 104 100Z" />
+      <path d="M104 100Q140 30 190 36Q140 52 104 100Z" />
+      <path d="M104 100Q156 70 198 118Q150 92 104 100Z" />
+      <path d="M104 100Q70 110 44 170Q80 124 104 100Z" />
+      <path d="M104 100Q138 110 166 168Q130 124 104 100Z" />
+    </symbol>
+  </svg>
 
-                    <div class="top-social-icon">
-                        <div class="top-social-item">
-                            <a href="https://www.linkedin.com/in/santriptmehta/" target="_blank"><img src="https://img.icons8.com/fluency/48/000000/linkedin.png"/></a>
-                    </div>
-                        
-                    <div class="top-social-item">
-                        <a href="https://github.com/santriptmehta" target="_blank"><img src="https://img.icons8.com/fluency/48/000000/github.png"/></a>
-                    </div>
-                    <div class="top-social-item">
-                        <a href="https://twitter.com/santriptmehta" target="_blank"><img src="https://img.icons8.com/color/48/000000/twitter--v1.png"/></a>
-    
-                    </div>
-                    <div class="top-social-item">
-                        <a href="https://santriptmehta.medium.com/" target="_blank"><img src="https://img.icons8.com/color/48/000000/medium-monogram.png"/></a>
-    
-                    </div>
-                </div>
-
-            </div>
-           </div>
-           
-           <div class="right">
-            
-               <!-- <img class="animate__animated animate__pulse animate__slower animate__infinite" src="./media/my_img.png" alt=""> -->
-               <figure>
-                <section class="img-bg "></section>
-                <img src="./media/myself.png" class="animate__animated animate__pulse animate__slower animate__infinite"alt="Vite Logo" />
-            </figure>
-           </div>
-        </div>
-    </section>
-
-    
-    <!--Down Arrow -->
-    <section class="downarrow">
-        <div class="arrow_d">
-            <svg class="arrows">
-                <path class="a1" d="M0 0 L30 32 L60 0"></path>
-                <path class="a2" d="M0 20 L30 52 L60 20"></path>
-                <path class="a3" d="M0 40 L30 72 L60 40"></path>
-              </svg>
-        </div>
-    </section>
-    
-    <!--End Down Arrow -->
-
-    <section class="experiance">
-        <div class="experiance container_exp">
-            <div class="exp_heading">
-                <h1>Experience</h1>
-            </div>
-            <div class="skill-bottom">
-
-                <div class="skill-item">
-                    <div class="icon"><img src="https://www.basware.com/hs-fs/hubfs/Partner%20logos/CGI_400x200.png?width=400&height=200&name=CGI_400x200.png" alt="" srcset=""></div>
-                    <h2>Software Engineer | CGI Info and Management | Sept-23 - Current</h2>
-                    <p>
-                        - Developed a groundbreaking application using Python, openxl, and pyqt5 to automate the generation of ALM (Application Lifecycle Management) test cases.<br>
-                        - Achieved a remarkable 96% time savings by streamlining the process of creating test cases for various flows within ALM.<br>
-                        - Implemented efficient data handling and manipulation using the openxl library to seamlessly integrate test data into the generated test cases. <br>
-                    </p>
-                </div>
-
-                <div class="skill-item">
-                    <div class="icon"><img src="./media/mithila_logo.png"></div>
-                    <h2>Mithila Heritage</h2>
-                    <P> It is a non-profit organization. And I currently work part-time here as a technical team manager. I
-                        have worked on some graphic designing and also developed an Android Application
-                        that displays the website content and loads faster inside the application(will be available on
-                        Playstore soon..).</P>
-                </div>
-    
-    
-                <div class="skill-item">
-                    <div class="icon"><img src="./media/seds_cusat.png"></div>
-                    <h2>SEDS/IRES CUSAT</h2>
-                    <P> SEDS(Students for the Exploration and Development of Space) CUSAT.
-                        It's a space club of our college. I was here as a technical member. Contributing in technical-related
-                        things like website managing/developing.</P>
-                </div>
-    
-            </div>
-        </div>
-    </section>
-
-
-
-
-    <!--My Skills Section-->
-   
-    
-
-    <!--Tools Section-->
-    <section class="tools">
-        <div data-aos="fade-up"
-        data-aos-anchor-placement="center-center" class="title_exe">
-        <h1>Tools that I've Experimented with</h1>
-        </div>
-        <div data-aos="fade-up"
-        data-aos-anchor-placement="top-center" class="tools_logo">
-
-        <div class="tools_6">
-            <div class="tools_item">
-                <img class="logo" src="./media/Tools/android_s.png" alt="Android">
-                <h1 class="tools_title">Android</h1>
-            </div>
-            <div class="tools_item">
-                <img class="logo" src="./media/Tools/C++.png" alt="C++">
-                <h1 class="tools_title">C++</h1>
-            </div>
-            <div class="tools_item">
-                <img class="logo" src="./media/Tools/kotlin.png" alt="Kotlin">
-                <h1 class="tools_title">Kotlin</h1>
-            </div>
-            <div class="tools_item">
-                <img class="logo" src="./media/Tools/Firebase.png" alt="Firebase">
-                <h1 class="tools_title">Firebase</h1>
-            </div>
-            <div class="tools_item">
-                <img class="logo" src="./media/Tools/Git.png" alt="Git">
-                <h1 class="tools_title">GIT-vcs</h1>
-            </div>
-            
-        </div>
-        <div class="tools_3">
-            <div class="tools_item">
-                <img class="logo" src="./media/Tools/photoshop.png" alt="">
-                <h1 class="tools_title">Photoshop</h1>
-            </div>
-            <div class="tools_item">
-                <img class="logo" src="./media/Tools/illustrator.png" alt="">
-                <h1 class="tools_title">Illustrator</h1>
-            </div>
-            <div class="tools_item">
-                <img class="logo" src="./media/Tools/XD.png" alt="">
-                <h1 class="tools_title">XD</h1>
-            </div>
-            <div class="tools_item">
-                <img class="logo" src="./media/Tools/mysql.png" alt="">
-                <h1 class="tools_title">MySQL</h1>
-            </div>
-
-            <div class="tools_item">
-                <img class="logo" src="./media/Tools/javaScript.png" alt="">
-                <h1 class="tools_title">JavaScript</h1>
-            </div>
-
-        </div>
-        <div class="tools_2">
-            <div class="tools_item">
-                <img class="logo" src="./media/Tools/html.png" alt="">
-                <h1 class="tools_title">HTML</h1>
-            </div>
-            <div class="tools_item">
-                <img class="logo" src="./media/Tools/icons8-spring-boot-96.png" alt=""> 
-                <h1 class="tools_title">Spring Boot</h1>
-            </div>
-            <div class="tools_item">
-                <img class="logo" src="./media/Tools/Css.png" alt="">
-                <h1 class="tools_title">CSS</h1>
-            </div>
-            <div class="tools_item">
-                <img class="logo" src="./media/Tools/google_cloud.png" alt="">
-                <h1 class="tools_title">GCP</h1>
-            </div>
-            <div class="tools_item">
-                <img class="logo" src="./media/Tools/ai_ml.png" alt=""> 
-                <h1 class="tools_title">Python</h1>
-            </div>
-            <div class="tools_item">
-                <img class="logo" src="./media/Tools/postman_api.png" alt=""> 
-                <h1 class="tools_title">Postman API</h1>
-            </div>
-            <div class="tools_item">
-                <img class="logo" src="./media/Tools/icons8-spring-boot-96.png" alt=""> 
-                <h1 class="tools_title">Spring Boot</h1>
-            </div>
-        </div>
-
-        </div>
-    </section>
-
-    <!-- Tools Ended -->
-
-
-    <!--Ciecular Ring Section-->
-
-    <section class="dna_d">
-        <div class="dna_d container_dna">
-            <div class="dna">
-                <div class="ele"></div>
-                <div class="ele"></div>
-                <div class="ele"></div>
-                <div class="ele"></div>
-                <div class="ele"></div>
-                <div class="ele"></div>
-                <div class="ele"></div>
-                <div class="ele"></div>
-                <div class="ele"></div>
-                <div class="ele"></div>
-                <div class="ele"></div>
-                <div class="ele"></div>
-                <div class="ele"></div>
-                <div class="ele"></div>
-                <div class="ele"></div>
-                <div class="ele"></div>
-                <div class="ele"></div>
-                <div class="ele"></div>
-                <div class="ele"></div>
-                <div class="ele"></div>
-              </div>
-
-        </div>
-    </section>
-
-
-
-<!-- <
-    Technology used> -->
-
-    <section class="technology">
-        <div data-aos="fade-up"
-        data-aos-anchor-placement="top-center" class="tech ">
-            <div class="tech_title">
-                <h1>Tech Stack that i generally use</h1>
-            </div>
-
-            <div class="tech_tools">
-                <div class="tech_1 ">
-                    <img src="https://img.icons8.com/fluency/144/000000/android-studio--v3.png" alt="Android Studio">
-                </div>
-                <div class="tech_2 ">
-                    <img src="https://img.icons8.com/color/144/000000/jetbrains.png" alt="CLion / Pycharm">
-                </div>
-                <div class="tech_3">
-                    <img src="https://img.icons8.com/color/144/000000/visual-studio-code-2019.png" alt="VS Code">
-                </div>
-                <div class="tech_4">
-                    <img src="https://img.icons8.com/fluency/144/000000/github.png" alt="GITHUB">
-                </div>
-                
-            </div>
-
-        </div>
-    </section>
-
-
-
-    <!--temporary section-->
-
-    <section class="contact_section">
-        <div class="project_container_section">
-            <div class="project_title">
-                <h1>Projects That I've Worked On</h1>
-            </div>
-            <div class="project_main_container">
-    
-                <!--Prject 0-->
-    
-                <div class="project_container">
-                    <div class="d-flex ">
-                        <h2>
-                            FinLlama
-                        </h2>
-                        <p> Java Spring Boot, Zerodha Kite API, Upstox API, OpenAI, Gemini, REST API <br>
-                            <br>
-                            FinLlama is an intelligent personal finance and stock analysis platform.
-                            It fetches all your stock holdings from **Zerodha** and **Upstox** using their APIs,
-                            then performs **daily analysis** on your portfolio.
-                            <br><br>
-                            The app leverages **OpenAI** and **Gemini** models to:
-                            - Analyze stock movements and portfolio health
-                            - Fetch the **latest news** related to your holdings
-                            - Perform **sentiment analysis** on market trends
-                            - Generate and send a **short, direct daily report** to the user
-                            <br>
-                            Currently, FinLlama is **under active development**, with the goal of becoming a
-                            powerful personal finance companion for retail investors.
-                        </p>
-                        <a href="https://github.com/santriptmehta/NewsApp_Assignment" target="_blank">
-                            <button>View Github Repo.</button>
-                        </a>
-                    </div>
-    
-                    <div class="contact_img-box animate__animated animate__pulse animate__slower animate__infinite">
-                        <img src="./media/Project/FinLlama.png" alt="">
-                    </div>
-    
-                </div>
-    
-                <!--Prject 1-->
-    
-                <div class="project_container">
-                    <div class="d-flex ">
-                        <h2>
-                            NewsFog
-                        </h2>
-                        <p> Kotlin, NewsAPI, Retrofit <br>
-                            <br>
-                            The MEME_Android app is a fun project that allows users to easily access and share memes. The
-                            app is written in Kotlin and uses the Volley library to make the experience faster and more
-                            reliable. With the NEXT and SHARE buttons, users can quickly browse through available memes and
-                            share their favorites with friends on social media. Overall, the app is a great way to keep up
-                            with the latest memes and share them with others.
-                        </p>
-                        <a href="https://github.com/santriptmehta/NewsApp_Assignment" target="_blank">
-                            <button>View Github Repo.</button>
-                        </a>
-                    </div>
-    
-                    <div class="contact_img-box animate__animated animate__pulse animate__slower animate__infinite">
-                        <img src="./media/Project/news.png" alt="">
-                    </div>
-    
-                </div>
-    
-                <!--Prject 2-->
-                <div class="project_container">
-                    <div class="d-flex ">
-                        <h2>
-                            LiveMusic Player
-                        </h2>
-                        <p> Kotlin, Firebase-Firestore, Glid Library, Coroutines, Hilt <br>
-                            <br>
-                            A live data music player is similar to Spotify. It reads and
-                            syncs the music data from the firebase database.
-                            I used Firebase-Firestore to keep data in-sync across
-                            client apps through real-time listeners.
-                            Used and learned about the MVVM architecture to make
-                            the design pattern is assured and covered in unite testing
-                            without the interface of other classes.
-                            Used and get familiar with the Google-Exoplayer, an application-level media
-                            player for android.
-                            Although, I get familiar with the Hilt dependencies and Dragger-Hilt
-                            dependency injection.
-                            Also used the Glide library to wrap the media decoding, memory, and disk caching
-                            and resource pooling into a simple and easy-to-use interface.
-    
-                        </p>
-                        <a href="https://github.com/santriptmehta/LiveMusicPlayaer" target="_blank">
-                            <button>View Github Repo.</button>
-                        </a>
-                    </div>
-    
-                    <div class="contact_img-box animate__animated animate__pulse animate__slower animate__infinite">
-                        <img src="./media/Project/musicplayer.png" alt="">
-                    </div>
-                </div>
-    
-                <!--Prject 3-->
-                <div class="project_container">
-                    <div class="d-flex ">
-                        <h2>
-                            Notes App
-                        </h2>
-                        <p> Kotlin, FirebaseAuth, FirebaseDatabase <br>
-                            <br>
-                            Notes app is like a simple note app but it stores the data in a firebase database.
-                            So, the user data is stored in the firebase database. And obviously, I used FirebaseAuth
-                            and google auth to do authentication in the application.
-                            So, I learn about the authentication and storing the user information
-                            in the firebase and display it after the user authentication.
-    
-                        </p>
-                        <a href="https://github.com/santriptmehta/" target="_blank">
-                            <button>View Github Repo.</button>
-                        </a>
-                    </div>
-    
-                    <div class="contact_img-box animate__animated animate__pulse animate__slower animate__infinite">
-                        <img src="./media/Project/notes.png" alt="">
-                    </div>
-                </div>
-    
-                <!--Prject 4-->
-                <div class="project_container">
-                    <div class="d-flex ">
-                        <h2>
-                            Auto Youtube Ads Skipper (Chrome Extension)
-                        </h2>
-                        <p> JSON, JavaScript, HTML <br>
-                            <br>
-                            So, this a just an ads skipper. During the youtube ads load time this chrome extension
-                            identify the youtube skip button and set it as clickable just as it gets identified by the
-                            extension. And it makes auto clickable to skip the ads before they get played.
-    
-                        </p>
-                        <a href="https://github.com/santriptmehta/Ads_Blocker_Chrome_extension" target="_blank">
-                            <button>View Github Repo.</button>
-                        </a>
-                    </div>
-    
-                    <div class="contact_img-box animate__animated animate__pulse animate__slower animate__infinite">
-                        <img src="./media/Project/Ads_blocker.png" alt="">
-                    </div>
-                </div>
-    
-                <!--Prject 5-->
-                <div class="project_container">
-                    <div class="d-flex ">
-                        <h2>
-                            My Portfolio Website
-                        </h2>
-                        <p> HTML, CSS, JavaScript, Firebase <br>
-                            <br>
-                            I made this portfolio to learn and clarify more about CSS and Javascript.
-                            This let me understand deeply about the working of Javascript.
-    
-                        </p>
-                        <a>
-                            <button class="portfolio_btn">View Github Repo.</button>
-                        </a>
-                    </div>
-    
-                    <div class="contact_img-box animate__animated animate__pulse animate__slower animate__infinite">
-                        <img src="./media/robot.png" alt="">
-                    </div>
-                </div>
-    
-    
-    
-    
-            </div>
-        </div>
-    </section>
-
-
-
-    <!--End Project Section-->
-
-
-
-
-<section class="cursor_effect">
-    <div class="container_write">
-        <p>For Me, Coding is <span class="typed-text"></span><span class="cursor">&nbsp;</span></p>
-      </div>
-
-      <div class="code_head">
-          <h1>Coding Profile</h1>
-      </div>
-      <div class="coding_page">
-          <div class="hackerrank">
-            <a href="https://www.hackerrank.com/santriptmehta"  target="_blank"> 
-            <img  src="https://img.icons8.com/external-tal-revivo-color-tal-revivo/96/000000/external-hackerrank-is-a-technology-company-that-focuses-on-competitive-programming-logo-color-tal-revivo.png">
-            <p>HackerRank</p>
-            
-            </a> 
-        </div>
-          <div class="leetcode">
-                <a href="https://leetcode.com/u/blank_Space_/" target="_blank">
-                    <img src="https://img.icons8.com/external-tal-revivo-shadow-tal-revivo/96/000000/external-level-up-your-coding-skills-and-quickly-land-a-job-logo-shadow-tal-revivo.png"/></a>
-              <p>LeetCode</p>
-              </a>
-          </div>
-      </div>
-</section>
-
-
-
-<section id="skill">
-    <div class="skill container_exp">
-        <div data-aos="fade-right" class="skill-left">
-            <img src="./media/avtarMy.png" alt="">
-        </div>
-        <div data-aos="fade-left"class="skill-right">
-            <h1 class="skill-title"> About Me</h1>
-            <p> 👋 Hi! I'm Santript Mehta, a passionate software engineer 💻 with a B.Tech in Computer Science 🎓 from Cochin University. <br><br> As a Software Engineer at CGI, I’ve boosted team efficiency by 80% 🚀 through innovative solutions. I specialize in backend development, Android apps 📱, and optimizing processes. My projects include a Realtime Music Player 🎶 and a Grievance App 🛠️. I'm always exploring new technologies 🔍 and enjoy reading 📚 and playing badminton 🏸 in my free time. <br><br>Let’s connect and explore opportunities to collaborate! 🤝
-            </p>
-            <div class="spotify">
-                <p>Would you like to listen to my spotify collection ! 😌🎶</p>
-                <a href="https://open.spotify.com/playlist/0Ig4gT5HtEaN0RCdytAPcQ?si=5e85fb3faddf4372" > 
-                <img  src="https://img.icons8.com/fluency/48/000000/spotify.png" alt="">
-                
-                </a> 
-            </div>
-        </div>
-            
-
-       
+  <!-- ============ LOADING SCREEN ============ -->
+  <div id="boot">
+    <div class="boot-inner">
+      <div class="boot-logo">Santript Mehta <span class="vi">VI</span></div>
+      <pre id="boot-log"></pre>
+      <div id="boot-bar"><i></i></div>
+      <p class="boot-tip">Loading story mode…</p>
     </div>
-</section>
+    <button id="skip-boot">skip ⏭</button>
+  </div>
 
+  <!-- ============ BIG BANNER ("Mission passed" / "Wasted") ============ -->
+  <div id="banner" aria-live="polite"><div><div class="b-title"></div><div class="b-sub"></div></div></div>
 
-    
+  <!-- ============ MUSIC (Spotify player, used only when media/song.mp3 is missing) ============ -->
+  <div id="music" class="music"><div id="spotify-player"></div></div>
 
-    <!--Quot section-->
-    <section id="quot">
-    <div class="full_quot container_airplane">
-        
-        <div class="sky">
-            <div class="container">
-              <i class="cloud">✨</i>
-              <i class="cloud">⭐</i>
-              <i class="cloud">✨</i>
-              <i class="cloud">⭐</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">✨</i>
-              <i class="cloud">⭐</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">✨</i>
-              <i class="cloud">⭐</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">✨</i>
-              <i class="cloud">⭐</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-            </div>
-          </div>
-          <p class="fly">
-            <span class="plane">🚀</span>
-            
-          </p>
-          
-          <div class="sky high">
-            <div class="container">
-                <i class="cloud">✨</i>
-                <i class="cloud">⭐</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">✨</i>
-              <i class="cloud">⭐</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">✨</i>
-              <i class="cloud">⭐</i>
-              <i class="cloud">☁️</i>
-              <i class="cloud">☁️</i>
-            </div>
-          </div>
+  <!-- ============ WANTED LEVEL (bug game) ============ -->
+  <div id="bug-hud" title="Squash the bugs crawling around. Click here to call more.">Wanted <span id="wanted">☆☆☆☆☆</span> 🐞 <b id="bug-count">0</b></div>
+  <div id="bug-layer"></div>
+
+  <!-- ============ NAV ============ -->
+  <nav id="nav">
+    <a href="#home" class="logo">Santript <b>VI</b></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Story</a></li>
+      <li><a href="#skills">Loadout</a></li>
+      <li><a href="#projects">Heists</a></li>
+      <li><a href="#agents">Crew</a></li>
+      <li><a href="#terminal">Cheats</a></li>
+      <li><a href="#contact">Call me</a></li>
+    </ul>
+    <div class="nav-btns">
+      <button id="music-btn" title="Mute the music" aria-label="Mute or unmute the music">🔊</button>
+      <button id="theme-btn" title="Night or day">🌙</button>
     </div>
-    </section>
+  </nav>
 
+  <!-- ============ HERO ============ -->
+  <header id="home" class="hero">
+    <div class="sky" aria-hidden="true">
+      <div class="sun"></div>
+      <svg class="palm palm-l" viewBox="0 0 200 320"><use href="#palm" /></svg>
+      <svg class="palm palm-r" viewBox="0 0 200 320"><use href="#palm" /></svg>
+      <svg class="skyline" viewBox="0 0 1200 160" preserveAspectRatio="none"><path d="M0 160V90h60V50h50v50h50V30h40v40h60v40h70V60h50V20h40v60h80v40h60V70h60V40h50v55h70V55h60v50h70V35h40v40h70v40h70V65h60V45h50v45h40v70z" /></svg>
+    </div>
+    <div class="hero-text">
+      <p class="comment">// 👋 Now loading: a software engineer</p>
+      <div class="logo-row">
+        <h1 class="glitch" data-text="Santript Mehta">Santript Mehta</h1>
+        <span class="vi" title="Portfolio, part VI">VI</span>
+      </div>
+      <h2>
+        <span class="kw">const</span> role = <span class="str">"<span id="typer"></span><span class="caret">|</span>"</span>;
+      </h2>
+      <p class="tagline">
+        Software Engineer at <b>Amazon</b>. I hand the easy missions to my crew of <code>agents</code> and <code>subagents</code>.
+        I keep the hard ones AI can't do: <b>overthinking</b>, and mixing 🍵 with ☕.
+      </p>
+      <div class="hero-btns">
+        <a class="btn primary" href="https://drive.google.com/file/d/15v4RLA3NLPB5BwJ_zF2w8hc4GsY-wbCn/view?usp=sharing" target="_blank" rel="noopener">📄 Resume</a>
+        <a class="btn" href="#agents">🤖 Run my crew</a>
+        <a class="btn" href="#terminal">🎮 Cheats</a>
+        <button class="btn" id="hire-btn">🤝 Hire me</button>
+      </div>
+      <div class="stats">
+        <div><span id="tea">0</span><small>cups of tea today</small></div>
+        <div><span>4 + 8</span><small>agents + subagents in the crew</small></div>
+        <div><span>∞</span><small>decisions overthought</small></div>
+      </div>
+    </div>
+    <div class="hero-card" id="tilt">
+      <div class="window-bar"><i></i><i></i><i></i><span>santript.kt</span></div>
+      <pre class="code"><span class="kw">data class</span> <span class="ty">Engineer</span>(
+  <span class="kw">val</span> name = <span class="str">"Santript Mehta"</span>,
+  <span class="kw">val</span> company = <span class="str">"Amazon"</span>,
+  <span class="kw">val</span> education = <span class="str">"B.Tech CSE, CUSAT"</span>,
+  <span class="kw">val</span> fuel = <span class="ty">Tea</span>.<span class="fn">INFINITE</span>, <span class="cm">// not coffee</span>
+  <span class="kw">val</span> crew = <span class="ty">Agents</span>.<span class="fn">spawn</span>(4, subs = 8)
+) {
+  <span class="kw">fun</span> <span class="fn">solve</span>(p: <span class="ty">Problem</span>) =
+    <span class="kw">if</span> (p.aiCanDoIt) crew.<span class="fn">assign</span>(p)
+    <span class="kw">else</span> p.<span class="fn">overthink</span>().<span class="fn">sipTea</span>().<span class="fn">ship</span>()
+}</pre>
+      <img src="media/my_img.png" alt="Santript" class="avatar" id="avatar" />
+      <p class="hint">psst… click my face 👆</p>
+    </div>
+  </header>
 
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <h2 class="section-title"><span class="num">Mission 01</span><span class="t">Who is this guy</span><span class="cmd">$ cat about.md</span></h2>
+    <div class="about-grid">
+      <div class="card">
+        <p>👋 Hi! I'm <b>Santript Mehta</b>, a passionate software engineer 💻 with a <b>B.Tech in Computer Science</b> 🎓 from Cochin University (CUSAT).</p>
+        <p>I specialize in <b>backend development</b>, <b>Android apps</b> 📱 and making slow processes fast. At CGI I boosted team efficiency by <b>80%</b> 🚀 through automation.</p>
+        <p>These days my <b>agents and subagents</b> do a lot of the typing 🤖. I do what AI can't: overthink, and mix tea with coffee 🍵☕.</p>
+        <p>Off the keyboard, I'm reading 📚 or smashing shuttlecocks 🏸.</p>
+        <blockquote>“Don’t be pushed around by the fears in your mind. Be led by the dreams in your heart.” <cite>– Roy T. Bennett</cite></blockquote>
+      </div>
+      <div class="card status">
+        <h3>// current status</h3>
+        <ul>
+          <li><span class="dot green"></span> Building at Amazon</li>
+          <li><span class="dot yellow"></span> Giving missions to agents 🤖</li>
+          <li><span class="dot red"></span> Overthinking a variable name</li>
+          <li><span class="dot green"></span> Tea level: <span id="tea-bar" class="bar"><i></i></span></li>
+        </ul>
+        <a class="btn small" href="https://open.spotify.com/playlist/0Ig4gT5HtEaN0RCdytAPcQ?si=5e85fb3faddf4372" target="_blank" rel="noopener">📻 My coding radio</a>
+      </div>
+    </div>
+  </section>
 
+  <!-- ============ EXPERIENCE (git log) ============ -->
+  <section id="experience">
+    <h2 class="section-title"><span class="num">Mission 02</span><span class="t">Story so far</span><span class="cmd">$ git log --career</span></h2>
+    <div class="gitlog">
+      <div class="commit" data-open="true">
+        <div class="commit-head"><span class="hash">a1b2c3d</span> <span class="branch">(HEAD -&gt; main)</span> <b>Software Development Engineer @ Amazon</b> <span class="date">Sep 2025 – now</span></div>
+        <ul class="commit-body">
+          <li>Build and run backend services for seller fees and payments.</li>
+          <li>Ship fee launches across many countries.</li>
+          <li>Roll out AI-assisted code review to many team services.</li>
+          <li>Automate CI/CD so deploys stop getting stuck.</li>
+        </ul>
+      </div>
+      <div class="commit">
+        <div class="commit-head"><span class="hash">9f8e7d6</span> <b>Software Engineer @ CGI Info &amp; Management</b> <span class="date">Sep 2023 – Aug 2025</span></div>
+        <ul class="commit-body">
+          <li>Built a Python + openpyxl + PyQt5 app that auto-generates ALM test cases.</li>
+          <li>Saved <b>96%</b> of the time spent writing test cases for ALM flows.</li>
+          <li>Smooth test-data handling to plug data straight into generated cases.</li>
+        </ul>
+      </div>
+      <div class="commit">
+        <div class="commit-head"><span class="hash">5c4b3a2</span> <b>Technical Team Manager (part-time) @ Mithila Heritage</b> <span class="date">non-profit</span></div>
+        <ul class="commit-body">
+          <li>Graphic design for the organization.</li>
+          <li>Built an Android app that shows the website content and loads faster.</li>
+        </ul>
+      </div>
+      <div class="commit">
+        <div class="commit-head"><span class="hash">1a0b9c8</span> <b>Technical Member @ SEDS / IRES CUSAT</b> <span class="date">🚀 space club</span></div>
+        <ul class="commit-body">
+          <li>Students for the Exploration and Development of Space.</li>
+          <li>Managed and developed the club website.</li>
+        </ul>
+      </div>
+      <div class="commit init">
+        <div class="commit-head"><span class="hash">0000000</span> <b>Initial commit: Hello, World!</b> <span class="date">B.Tech CSE, CUSAT</span></div>
+      </div>
+    </div>
+  </section>
 
+  <!-- ============ SKILLS ============ -->
+  <section id="skills">
+    <h2 class="section-title"><span class="num">Mission 03</span><span class="t">Loadout</span><span class="cmd">$ cat skills.json</span></h2>
+    <p class="sub">Everything I carry. Drag them around. Throw them. Double-click to shake the bag. 🫳</p>
+    <div id="skill-pit"></div>
+  </section>
 
-    
-    
-    <!--Footer-->
-    <section id="footer">
-        <div class="footer container_exp">
-            <h3>“Don’t be pushed around by the fears in your mind. Be led by the dreams in your heart.” – Roy T. Bennett</h2>
-            <div class="brand"><h1><span>S</span><span>n</span></h1></div>
-            <h2>© 1970 Santript Mehta. Made with ❤️, ☕, and a healthy dose of Stack Overflow.</h2>
-            <div class="social-icon">
-                <div class="social-item">
-                    <a href="https://www.linkedin.com/in/santriptmehta/"><img src="https://img.icons8.com/fluency/48/000000/linkedin.png"/></a>
-                </div>
-                <div class="social-item">
-                    <a href="https://github.com/santriptmehta"><img src="https://img.icons8.com/fluency/48/000000/github.png"/></a>
-                </div>
-                <div class="social-item">
-                    <a href="https://www.instagram.com/santriptmehta/"><img src="https://img.icons8.com/fluency/48/000000/instagram-new.png"/></a>
-                </div>
-                <div class="social-item">
-                    <a href="https://twitter.com/santriptmehta"><img src="https://img.icons8.com/color/48/000000/twitter--v1.png"/></a>
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects">
+    <h2 class="section-title"><span class="num">Mission 04</span><span class="t">Heists</span><span class="cmd">$ ls ./projects</span></h2>
+    <p class="sub">The legal kind. Press Run to replay one. 😇</p>
+    <div class="filters">
+      <button class="chip active" data-f="all">all</button>
+      <button class="chip" data-f="ai">ai</button>
+      <button class="chip" data-f="android">android</button>
+      <button class="chip" data-f="web">web</button>
+    </div>
+    <div class="projects" id="project-grid"></div>
+  </section>
 
-                </div>
-                <div class="social-item">
-                    <a href="https://santriptmehta.medium.com/"><img src="https://img.icons8.com/color/48/000000/medium-monogram.png"/></a>
-
-                </div>
-            </div>
-            <p>No bugs were harmed in the making of this website (they were all fixed... eventually), I don't know</p>
+  <!-- ============ AGENTS ============ -->
+  <section id="agents">
+    <h2 class="section-title"><span class="num">Mission 05</span><span class="t">The crew</span><span class="cmd">$ agents.assign(task)</span></h2>
+    <p class="sub">My real job: giving missions to my crew of agents and subagents. Click a mission, then a crew member. Or drag it. Missions marked 🧠 need the boss. 😌</p>
+    <div class="ag-wrap">
+      <div class="ag-tasks card">
+        <h3>// mission board</h3>
+        <div id="task-list"></div>
+        <form id="task-form">
+          <input id="task-in" maxlength="40" placeholder="type your own mission…" autocomplete="off" aria-label="new mission" />
+          <button class="btn small" type="submit">+ add</button>
+        </form>
+        <button class="btn small" id="auto-assign" type="button">⚡ Send the whole crew</button>
+      </div>
+      <div class="ag-org">
+        <div class="ag-human" id="human" title="Boss-only missions land here">
+          <div class="ag-face">🍵</div>
+          <b>Santript</b>
+          <small>The boss. Human. Overthinker.</small>
+          <div class="ag-human-log" id="human-log">Sipping tea. Waiting for the hard stuff.</div>
         </div>
-        
-    </section>
+        <div class="ag-link"></div>
+        <div class="ag-row" id="agent-row"></div>
+      </div>
+    </div>
+    <div class="ag-score">crew missions passed: <b id="ag-done">0</b> · boss-only missions passed: <b id="hu-done">0</b> · tea used: <b id="tea-used">0</b> 🍵</div>
+  </section>
 
+  <!-- ============ TERMINAL ============ -->
+  <section id="terminal">
+    <h2 class="section-title"><span class="num">Mission 06</span><span class="t">Cheat console</span><span class="cmd">$ ./ask-santript.sh</span></h2>
+    <p class="sub">A real (fake) terminal. Type <code>help</code> to start. Try <code>cheats</code>, <code>assign fix the build</code>, <code>mix</code> or <code>sudo hire-me</code>. 😉</p>
+    <div class="term" id="term">
+      <div class="window-bar"><i></i><i></i><i></i><span>guest@santript: ~</span></div>
+      <div class="term-out" id="term-out"></div>
+      <div class="term-line"><span class="prompt">guest@santript:~$</span><input id="term-in" autocomplete="off" spellcheck="false" aria-label="terminal input" /></div>
+    </div>
+  </section>
 
-    <!-- JavaScript -->
-    <script type="text/javascript" src="./app.js"></script>
+  <!-- ============ CODING ============ -->
+  <section id="coding">
+    <h2 class="section-title"><span class="num">Mission 07</span><span class="t">For me, coding is…</span></h2>
+    <div class="flip-row">
+      <div class="flip"><div class="front">🧩</div><div class="back">solving puzzles</div></div>
+      <div class="flip"><div class="front">🎨</div><div class="back">creative art</div></div>
+      <div class="flip"><div class="front">🐞</div><div class="back">hunting bugs</div></div>
+      <div class="flip"><div class="front">🤖</div><div class="back">bossing agents</div></div>
+      <div class="flip"><div class="front">🤔</div><div class="back">overthinking</div></div>
+      <div class="flip"><div class="front">🍵</div><div class="back">a tea sink</div></div>
+    </div>
+    <div class="hero-btns center">
+      <a class="btn" href="https://leetcode.com/u/blank_Space_/" target="_blank" rel="noopener">🧠 LeetCode</a>
+      <a class="btn" href="https://www.hackerrank.com/santriptmehta" target="_blank" rel="noopener">💚 HackerRank</a>
+      <a class="btn" href="https://santriptmehta.medium.com/" target="_blank" rel="noopener">✍️ Medium</a>
+    </div>
+  </section>
 
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-HZL188MB79"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <h2 class="section-title"><span class="num">Final mission</span><span class="t">Call me</span><span class="cmd">$ ping santript</span></h2>
+    <p class="big">Let’s connect and build something cool 🤝</p>
+    <p class="sub">Response time: faster than a <code>O(n²)</code> loop, slower than a cache hit. Longer if I overthink it.</p>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/santriptmehta/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/santriptmehta" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://twitter.com/santriptmehta" target="_blank" rel="noopener">Twitter</a>
+      <a href="https://www.instagram.com/santriptmehta/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://santriptmehta.medium.com/" target="_blank" rel="noopener">Medium</a>
+    </div>
+  </section>
 
-  gtag('config', 'G-HZL188MB79');
-</script>
-    <!-- Scroll Effect -->
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script>
-      AOS.init();
-    </script>
+  <footer>
+    <p>© <span id="year"></span> Santript Mehta. Made with ❤, 🍵, a crew of agents and a healthy dose of overthinking.</p>
+    <p class="tiny">No bugs were harmed in the making of this site (they were assigned to subagents). Try the Konami code ↑↑↓↓←→←→BA</p>
+    <p class="tiny">A fan-made look. Not affiliated with Rockstar Games.</p>
+  </footer>
+
+  <div id="toast"></div>
+  <canvas id="matrix"></canvas>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
