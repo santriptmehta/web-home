@@ -28,9 +28,6 @@ a { color: var(--acc2); text-decoration: none; }
 code, pre, .mono { font-family: var(--mono); }
 code { background: var(--bg2); padding: 1px 6px; border-radius: 4px; color: var(--hot); }
 
-/* the "VI" mark */
-.vi { font-family: var(--display); background: linear-gradient(180deg, #ffe680 0%, #ff9a3d 40%, #ff3d9a 72%, #b57bff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 2px #fff; text-shadow: none; filter: drop-shadow(4px 4px 0 #2a0b4d); }
-
 /* loading screen */
 #boot { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 40px; color: #fff; font-family: var(--mono); font-size: 14px; transition: opacity .6s;
   background: linear-gradient(180deg, #14072b 0%, #45126b 45%, #b92b78 80%, #ff7a45 100%); }
@@ -77,9 +74,8 @@ nav ul a:hover { color: var(--acc); }
 
 .comment { font-family: var(--mono); color: #f3d9ff; }
 .logo-row { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 18px; }
-/* sized so the name and the "VI" sit on one line on a desktop screen */
-.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(52px, 6vw, 92px); line-height: .9; letter-spacing: 2px; text-transform: uppercase; position: relative; text-shadow: 3px 3px 0 #ff2d95, 6px 6px 0 #5b1a9e; }
-.hero .vi { font-size: clamp(52px, 6vw, 92px); line-height: .9; }
+/* sized so the name sits on one line on a desktop screen */
+.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(56px, 7vw, 108px); line-height: .9; letter-spacing: 2px; text-transform: uppercase; position: relative; text-shadow: 3px 3px 0 #ff2d95, 6px 6px 0 #5b1a9e; }
 .hero h2 { display: inline-block; font-family: var(--mono); font-size: clamp(14px, 1.6vw, 19px); font-weight: 400; margin-bottom: 18px; background: rgba(18, 7, 31, .72); border: 1px solid rgba(255, 255, 255, .2); padding: 8px 14px; border-radius: 6px; }
 .hero h2 .kw { color: #ff8fd0; } .hero h2 .str { color: #ffe08a; } .hero h2 .caret { color: #fff; }
 .kw { color: var(--acc); } .str { color: var(--yellow); } .ty { color: var(--hot); } .fn { color: var(--acc2); } .cm { color: var(--muted); font-style: italic; }
@@ -277,10 +273,10 @@ footer { text-align: center; padding: 40px 6vw 70px; color: var(--muted); font-s
 #banner.wasted { -webkit-backdrop-filter: grayscale(1) brightness(.6); backdrop-filter: grayscale(1) brightness(.6); }
 #banner.wasted .b-title { color: #e0283c; text-shadow: 4px 4px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000; }
 
-/* music: Spotify box, shown only when media/song.mp3 is missing */
-.music { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: 300px; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+/* music: YouTube box, shown only when media/song.mp3 is missing. YouTube asks for a visible player of at least 200 x 200. */
+.music { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: 300px; height: 200px; background: #000; border: 2px solid #ff3d9a; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
 .music:not(.open) { display: none; }
-.music iframe { display: block; border: 0; }
+.music iframe { display: block; border: 0; width: 100%; height: 100%; }
 @media (max-width: 860px) { .music { left: 20px; right: 20px; bottom: 64px; width: auto; } }
 
 /* toast */
