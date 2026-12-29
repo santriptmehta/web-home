@@ -105,66 +105,67 @@ const JOKES = [
 ];
 
 /* ---------------- MUSIC ---------------- */
-// Plays the official YouTube video in a small visible player. The song file is not copied into this site.
-// Browsers block sound until the visitor clicks, so the song starts on the boot-screen button or the first click.
+// Plays the song through Spotify's own small player. The song file is not copied into this site.
+// The official YouTube video cannot be used: its owner blocks it from playing on other sites.
+// Music is on by default. Browsers block sound until the visitor clicks or presses a key,
+// so the song starts on that first touch. The top-bar button mutes it and remembers the choice.
 const MUSIC = (function music() {
-  const VIDEO = '5dPwBWvmcbQ'; // Justice - Flower In A Hurricane, from the Justice channel
-  const box = $('#music'), btn = $('#music-toggle');
-  let player = null, loading = false, ready = false, wantPlay = false, playing = false;
-  const wanted = () => localStorage.getItem('music') !== 'off';
+  const TRACK = 'spotify:track:1bRWSJwUGWCsOih08iFFTV'; // Justice - Flower In A Hurricane
+  const btn = $('#music-btn'), box = $('#music');
+  let ctrl = null, started = false, playing = false, atEnd = false;
+  let muted = localStorage.getItem('music') === 'off';
 
-  function make() {
-    player = new YT.Player('yt-player', {
-      width: 240, height: 200, videoId: VIDEO,
-      host: 'https://www.youtube-nocookie.com',
-      playerVars: { playsinline: 1, rel: 0 },
-      events: {
-        onReady: () => { ready = true; if (wantPlay) player.playVideo(); },
-        onStateChange: (e) => {
-          playing = e.data === YT.PlayerState.PLAYING;
-          btn.textContent = playing ? '⏸' : '▶';
-          box.classList.toggle('playing', playing);
-        },
-        onError: () => toast('🎵 The song cannot play here. Use the link to open it on YouTube.'),
-      },
+  function show() {
+    btn.textContent = muted ? '🔇' : '🔊';
+    btn.title = muted ? 'Turn the music on' : 'Mute the music';
+    btn.classList.toggle('playing', playing);
+    box.classList.toggle('open', !muted);
+  }
+  // Spotify's player has no volume control, so "mute" pauses the song and "unmute" carries on.
+  function start() {
+    if (muted || !ctrl || playing) return;
+    if (started && !atEnd) ctrl.resume(); else ctrl.play();
+  }
+  function setMuted(m) {
+    muted = m;
+    localStorage.setItem('music', m ? 'off' : 'on');
+    if (m && ctrl) ctrl.pause();
+    show();
+    start();
+  }
+
+  window.onSpotifyIframeApiReady = (api) => {
+    api.createController($('#spotify-player'), { uri: TRACK, width: '100%', height: 80 }, (c) => {
+      ctrl = c;
+      c.addListener('ready', start);
+      c.addListener('playback_update', (e) => {
+        playing = !e.data.isPaused;
+        if (playing) started = true;
+        atEnd = e.data.duration > 0 && e.data.position >= e.data.duration - 500;
+        show();
+      });
+      start();
     });
-  }
-  function load() {
-    if (loading) return;
-    loading = true;
-    if (window.YT && window.YT.Player) return make();
-    window.onYouTubeIframeAPIReady = make;
-    const s = document.createElement('script');
-    s.src = 'https://www.youtube.com/iframe_api';
-    s.onerror = () => toast('🎵 Could not reach YouTube. No music this time.');
-    document.head.appendChild(s);
-  }
-  function play() {
-    wantPlay = true;
-    localStorage.setItem('music', 'on');
-    box.classList.add('open');
-    if (ready) player.playVideo(); else load();
-  }
-  function pause() { wantPlay = false; if (ready) player.pauseVideo(); }
-  // Close the player and remember it, so the song does not start by itself next visit.
-  function off() { pause(); localStorage.setItem('music', 'off'); box.classList.remove('open'); }
-  function startOnFirstClick() {
-    if (!wanted()) return;
-    const done = () => { removeEventListener('click', go, true); removeEventListener('keydown', go, true); };
-    const go = (e) => {
-      done();
-      // A click on the music box itself is handled by its own buttons.
-      if (!(e.target instanceof Element && e.target.closest('#music'))) play();
-    };
-    addEventListener('click', go, true);
-    addEventListener('keydown', go, true);
-    setTimeout(() => { if (!playing && !wantPlay) toast('🎵 Click anywhere to start the music'); }, 1500);
-  }
+  };
+  const s = document.createElement('script');
+  s.src = 'https://open.spotify.com/embed/iframe-api/v1';
+  s.async = true;
+  s.onerror = () => toast('🎵 Could not reach Spotify. No music this time.');
+  document.head.appendChild(s);
 
-  btn.onclick = () => (playing ? pause() : play());
-  $('#music-close').onclick = off;
-  if (wanted()) { box.classList.add('open'); load(); }
-  return { play, off, wanted, startOnFirstClick };
+  // The first click or key press anywhere is what lets the browser play sound.
+  const firstTouch = (e) => {
+    if (started) { removeEventListener('click', firstTouch, true); removeEventListener('keydown', firstTouch, true); return; }
+    if (e.target instanceof Element && e.target.closest('#music-btn, #music')) return;
+    start();
+  };
+  addEventListener('click', firstTouch, true);
+  addEventListener('keydown', firstTouch, true);
+  setTimeout(() => { if (!muted && !playing && !$('#boot')) toast('🎵 Click anywhere to start the music'); }, 2500);
+
+  btn.onclick = () => setMuted(!muted);
+  show();
+  return { setMuted, isMuted: () => muted };
 })();
 
 /* ---------------- BOOT ---------------- */
@@ -187,20 +188,25 @@ const MUSIC = (function music() {
   const box = $('#boot');
   let i = 0;
   const finish = () => { box.classList.add('done'); setTimeout(() => box.remove(), 700); };
-  // No boot screen this time, so there is no click yet. The song starts on the first click instead.
-  if (sessionStorage.getItem('booted3') || reduced) { finish(); MUSIC.startOnFirstClick(); return; }
-  sessionStorage.setItem('booted3', '1');
+  if (sessionStorage.getItem('booted4') || reduced) return finish();
+  sessionStorage.setItem('booted4', '1');
   const skip = $('#skip-boot');
+  const enter = () => { removeEventListener('keydown', enter); finish(); };
   const tick = () => {
-    // The boot screen ends on two buttons. Browsers only allow sound after a click, and this is that click.
-    if (i >= lines.length) { $('#boot-enter').hidden = false; skip.hidden = true; return; }
+    // The boot screen waits for one click or key press. Browsers only allow sound after that,
+    // and the MUSIC block above starts the song on it.
+    if (i >= lines.length) {
+      $('#boot-enter').hidden = false;
+      skip.hidden = true;
+      box.onclick = enter;
+      addEventListener('keydown', enter);
+      return;
+    }
     log.textContent += lines[i++] + '\n';
     setTimeout(tick, 180 + Math.random() * 160);
   };
   tick();
-  $('#enter-music').onclick = () => { MUSIC.play(); finish(); };
-  $('#enter-quiet').onclick = () => { MUSIC.off(); finish(); };
-  skip.onclick = () => { if (MUSIC.wanted()) MUSIC.play(); finish(); };
+  skip.onclick = finish;
 })();
 
 /* ---------------- TYPER ---------------- */
