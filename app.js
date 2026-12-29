@@ -16,6 +16,16 @@ function toast(msg, ms = 2600) {
   toast._t = setTimeout(() => t.classList.remove('show'), ms);
 }
 
+// Big centre-screen banner. kind is 'passed' (yellow "Mission passed") or 'wasted' (red, greys the page).
+function banner(title, sub = '', kind = 'passed', ms = 2400) {
+  const b = $('#banner');
+  $('.b-title', b).textContent = title;
+  $('.b-sub', b).textContent = sub;
+  b.className = 'show ' + kind;
+  clearTimeout(banner._t);
+  banner._t = setTimeout(() => (b.className = ''), ms);
+}
+
 /* ---------------- DATA ---------------- */
 const SKILLS = [
   // [name, icon]. The icon is a file in media/Tools, or an emoji when it has no dot.
@@ -214,28 +224,29 @@ const MUSIC = (function music() {
 /* ---------------- BOOT ---------------- */
 (function boot() {
   const lines = [
-    '[  OK  ] Mounting /dev/brain ...',
-    '[  OK  ] Loading chai.service 🍵',
-    '[  OK  ] Spawning 4 agents, 8 subagents 🤖',
-    '[ WARN ] Coffee found in the tea. Human needed.',
+    '[  OK  ] Loading story mode ...',
+    '[  OK  ] Brewing chai at the safehouse 🍵',
+    '[  OK  ] Calling the crew: 4 agents, 8 subagents 🤖',
+    '[ WARN ] Coffee found in the tea. Boss needed.',
     '[  OK  ] Starting overthink-daemon',
-    '[ WARN ] 3 bugs found. Assigned to subagents.',
+    '[ WARN ] 3 bugs on the loose. Wanted level rising ★★★☆☆',
     '[  OK  ] Compiling personality.kt',
-    '[  OK  ] Injecting humor via Hilt',
-    '[  OK  ] Loading soundtrack: Justice - Flower In A Hurricane 🎵',
-    '[  OK  ] Reached target: Portfolio',
+    '[  OK  ] Tuning the radio: Justice - Flower In A Hurricane 🎵',
+    '[  OK  ] Mission ready: Hire Santript',
     '',
-    'Welcome, guest. Booting santript.dev v2.0 🚀',
+    'Welcome to the portfolio. Drive safe. 🌴',
   ];
   const log = $('#boot-log');
   const box = $('#boot');
   let i = 0;
   const finish = () => { box.classList.add('done'); setTimeout(() => box.remove(), 700); };
-  if (sessionStorage.getItem('booted4') || reduced) return finish();
-  sessionStorage.setItem('booted4', '1');
+  if (sessionStorage.getItem('booted5') || reduced) return finish();
+  sessionStorage.setItem('booted5', '1');
+  const bar = $('#boot-bar i');
   const tick = () => {
     if (i >= lines.length) return setTimeout(finish, 500); // enters by itself, no click needed
     log.textContent += lines[i++] + '\n';
+    bar.style.width = (i / lines.length) * 100 + '%';
     setTimeout(tick, 180 + Math.random() * 160);
   };
   tick();
@@ -308,7 +319,7 @@ const MUSIC = (function music() {
     toast(lines[n++ % lines.length]);
   };
   $('#hire-btn').onclick = () => {
-    toast('📨 Excellent decision! Opening LinkedIn...');
+    banner('Mission passed', 'Hire Santript  ·  Respect +100', 'passed', 1600);
     setTimeout(() => window.open('https://www.linkedin.com/in/santriptmehta/', '_blank', 'noopener'), 900);
   };
 })();
@@ -465,9 +476,9 @@ const AG = (function agents() {
     if (!tasks.length) {
       const d = document.createElement('div');
       d.className = 'empty';
-      d.textContent = 'Backlog empty. Sprint done! 🎉';
+      d.textContent = 'Mission board is clear. 🎉';
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'btn small'; b.textContent = '↻ New sprint';
+      b.type = 'button'; b.className = 'btn small'; b.textContent = '↻ New missions';
       b.onclick = () => { tasks = STARTERS.map(mk); render(); };
       list.append(d, b);
       return;
@@ -509,7 +520,7 @@ const AG = (function agents() {
       hlog.textContent = '✔ ' + task.hard.win;
       $('#hu-done').textContent = ++huDone;
       $('#tea-used').textContent = ++teaUsed;
-      toast('🍵 Human wins: ' + task.hard.win);
+      banner('Mission passed', task.hard.win + '  ·  Respect +');
       setTimeout(nextHuman, 1500);
     }, lines.length * 1100);
   }
@@ -547,7 +558,8 @@ const AG = (function agents() {
       if (task.hard) {
         el.classList.add('fail');
         log.textContent = '✖ ' + task.hard.fail;
-        title.textContent = '↑ escalated to human';
+        title.textContent = '↑ sent to the boss';
+        toast(`💀 ${a.name} got wasted. Calling the boss.`);
         humanSolve(task);
       } else {
         bar.style.width = '100%';
@@ -646,6 +658,7 @@ const AG = (function agents() {
   tea           brew a cup 🍵
   mix           tea + coffee (danger)
   overthink     the thing AI can't do
+  cheats        cheat codes 🎮
   bugs          release the bugs 🐞
   matrix        follow the white rabbit
   theme         toggle light/dark
@@ -663,6 +676,11 @@ const AG = (function agents() {
     contact: () => print('LinkedIn  → <a href="https://www.linkedin.com/in/santriptmehta/" target="_blank" rel="noopener">linkedin.com/in/santriptmehta</a>\nGitHub    → <a href="https://github.com/santriptmehta" target="_blank" rel="noopener">github.com/santriptmehta</a>\nTwitter   → <a href="https://twitter.com/santriptmehta" target="_blank" rel="noopener">@santriptmehta</a>'),
     resume: () => { print('<span class="ok">Opening resume.pdf ...</span>'); window.open('https://drive.google.com/file/d/15v4RLA3NLPB5BwJ_zF2w8hc4GsY-wbCn/view?usp=sharing', '_blank', 'noopener'); },
     joke: () => print(JOKES[Math.floor(Math.random() * JOKES.length)], 'warn'),
+    cheats: () => print('<span class="info">Cheat codes:</span>\n  hesoyam   full tea, full health\n  wanted    five stars of bugs\n  radio     radio on / off\n  wasted    you know what it does'),
+    hesoyam: () => { print('CHEAT ACTIVATED: full tea, full health. 🍵', 'ok'); toast('🍵 Cheat activated'); },
+    wanted: () => { for (let k = 0; k < 5; k++) setTimeout(spawnBug, k * 150); print('★★★★★ Five bugs are after you. Squash them!', 'err'); },
+    radio: () => { MUSIC.setMuted(!MUSIC.isMuted()); print(MUSIC.isMuted() ? '📻 Radio off.' : '📻 Radio on: Justice - Flower In A Hurricane.', 'info'); },
+    wasted: () => banner('Wasted', 'It was a merge conflict', 'wasted'),
     tea: () => { print('Brewing 🍵 ...'); setTimeout(() => print('<span class="ok">🍵 Tea ready. Bugs fixed: +1</span>'), 900); },
     chai: () => CMDS.tea(),
     coffee: () => print('☕ Wrong drink. This shop runs on tea. Try <span class="info">tea</span> or <span class="info">mix</span>.', 'warn'),
@@ -696,11 +714,11 @@ const AG = (function agents() {
     ':q!': () => print('Phew. You escaped vim. Achievement unlocked 🏆', 'ok'),
     'sudo hire-me': () => {
       print('[sudo] password for guest: ********');
-      setTimeout(() => print('<span class="ok">✔ Access granted. Excellent taste in engineers.</span>\nRedirecting to LinkedIn...'), 800);
+      setTimeout(() => { print('<span class="ok">✔ Access granted. Excellent taste in engineers.</span>\nRedirecting to LinkedIn...'); banner('Mission passed', 'Hire Santript  ·  Respect +100', 'passed', 1000); }, 800);
       setTimeout(() => window.open('https://www.linkedin.com/in/santriptmehta/', '_blank', 'noopener'), 1800);
     },
     sudo: () => print('guest is not in the sudoers file. This incident will be reported. 🚨', 'err'),
-    'rm -rf /': () => { print('<span class="err">Deleting everything...</span>'); document.body.style.transition = 'transform 1s'; document.body.style.transform = 'rotate(180deg)'; setTimeout(() => { document.body.style.transform = ''; print('<span class="ok">Just kidding. Prod is safe. 😅</span>'); }, 1800); },
+    'rm -rf /': () => { print('<span class="err">Deleting everything...</span>'); banner('Wasted', 'You deleted prod', 'wasted', 1800); document.body.style.transition = 'transform 1s'; document.body.style.transform = 'rotate(180deg)'; setTimeout(() => { document.body.style.transform = ''; print('<span class="ok">Just kidding. Prod is safe. 😅</span>'); }, 1800); },
     'git push --force': () => print('😱 Whoa there! Not on main, buddy.', 'err'),
     hello: () => print('Hello, human! 👋'), hi: () => CMDS.hello(),
   };
@@ -756,7 +774,11 @@ function spawnBug() {
     setTimeout(() => b.remove(), 500);
     squashed++;
     $('#bug-count').textContent = squashed;
-    const msgs = { 1: '🐞 First bug down! Ship it.', 5: '🔥 5 bugs! Promote this person.', 10: '🏆 10 bugs! You are now Senior QA.', 20: '🤯 20 bugs?! Who wrote this code?!' };
+    // Wanted level: one star per squashed bug, up to five.
+    const stars = Math.min(5, squashed);
+    $('#wanted').textContent = '★'.repeat(stars) + '☆'.repeat(5 - stars);
+    if (squashed === 5) for (let k = 0; k < 3; k++) setTimeout(spawnBug, 600 + k * 250);
+    const msgs = { 1: '★ First bug down. Wanted level rising.', 5: '★★★★★ Five stars! The bugs sent backup. 🚁', 10: '🏆 10 bugs! You are now Senior QA.', 20: '🤯 20 bugs?! Who wrote this code?!' };
     if (msgs[squashed]) toast(msgs[squashed]);
   };
 }
@@ -807,6 +829,6 @@ $('#year').textContent = new Date().getFullYear();
 let leftAt = 0;
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { leftAt = Date.now(); document.title = '👀 Come back! Bugs miss you'; }
-  else { document.title = 'Santript Mehta · ~/portfolio $'; if (Date.now() - leftAt > 3000) toast('👋 Welcome back! Did you refill your tea?'); }
+  else { document.title = 'Santript Mehta VI · Portfolio'; if (Date.now() - leftAt > 3000) toast('👋 Welcome back! Did you refill your tea?'); }
 });
 console.log('%c👋 Hey, fellow dev! Snooping the console? Respect.\n%cType help in the on-page terminal, or try the Konami code.', 'font-size:16px;color:#7ee787', 'color:#79c0ff');
