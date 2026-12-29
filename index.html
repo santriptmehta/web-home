@@ -7,18 +7,17 @@
   <meta name="description" content="Santript Mehta, Software Engineer at Amazon. Runs on tea, agents and overthinking." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=8" />
 </head>
 <body>
 
   <!-- ============ BOOT SCREEN ============ -->
   <div id="boot">
     <pre id="boot-log"></pre>
-    <p id="boot-enter" hidden>▶ Press any key or click to enter <span class="caret">▮</span></p>
     <button id="skip-boot">skip --force ⏭</button>
   </div>
 
-  <!-- ============ MUSIC (Spotify's own player) ============ -->
+  <!-- ============ MUSIC (Spotify player, used only when media/song.mp3 is missing) ============ -->
   <div id="music" class="music"><div id="spotify-player"></div></div>
 
   <!-- ============ BUG GAME HUD ============ -->
@@ -247,6 +246,6 @@
 
   <div id="toast"></div>
   <canvas id="matrix"></canvas>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

@@ -105,63 +105,106 @@ const JOKES = [
 ];
 
 /* ---------------- MUSIC ---------------- */
-// Plays the song through Spotify's own small player. The song file is not copied into this site.
-// The official YouTube video cannot be used: its owner blocks it from playing on other sites.
-// Music is on by default. Browsers block sound until the visitor clicks or presses a key,
-// so the song starts on that first touch. The top-bar button mutes it and remembers the choice.
+// Music is on by default and fades in slowly. The top-bar button mutes it and remembers the choice.
+// It plays media/song.mp3 when that file exists: your own copy of the song. This repo does not ship one.
+// Without the file it falls back to Spotify's small player, which plays a 30-second preview.
+// Browsers block sound until the visitor's first click or key press. The page asks for nothing:
+// it tries at once, and if the browser says no, it tries again quietly on that first touch.
 const MUSIC = (function music() {
+  const FILE = 'media/song.mp3';
   const TRACK = 'spotify:track:1bRWSJwUGWCsOih08iFFTV'; // Justice - Flower In A Hurricane
+  const VOLUME = 0.6, FADE_IN_MS = 8000, FADE_OUT_MS = 600;
   const btn = $('#music-btn'), box = $('#music');
-  let ctrl = null, started = false, playing = false, atEnd = false;
+  let backend = null, started = false, playing = false;
   let muted = localStorage.getItem('music') === 'off';
 
   function show() {
     btn.textContent = muted ? '🔇' : '🔊';
     btn.title = muted ? 'Turn the music on' : 'Mute the music';
-    btn.classList.toggle('playing', playing);
-    box.classList.toggle('open', !muted);
+    btn.classList.toggle('playing', playing && !muted);
+    box.classList.toggle('open', Boolean(backend && backend.usesBox) && !muted);
   }
-  // Spotify's player has no volume control, so "mute" pauses the song and "unmute" carries on.
-  function start() {
-    if (muted || !ctrl || playing) return;
-    if (started && !atEnd) ctrl.resume(); else ctrl.play();
+  const setPlaying = (p) => { playing = p; if (p) started = true; show(); };
+  const start = () => { if (!muted && backend) backend.start(); };
+
+  // The song file: real volume, so it can fade in and out.
+  function localFile() {
+    const a = new Audio(FILE);
+    a.preload = 'auto';
+    a.volume = 0;
+    let timer = null;
+    function fadeTo(target, ms, then) {
+      clearInterval(timer);
+      const from = a.volume, t0 = Date.now();
+      timer = setInterval(() => {
+        const k = Math.min(1, (Date.now() - t0) / ms);
+        a.volume = from + (target - from) * k;
+        if (k === 1) { clearInterval(timer); if (then) then(); }
+      }, 100);
+    }
+    a.addEventListener('playing', () => setPlaying(true));
+    a.addEventListener('pause', () => setPlaying(false));
+    return {
+      usesBox: false,
+      start() {
+        if (!a.paused) return fadeTo(VOLUME, FADE_IN_MS); // it was fading out: turn it back up
+        clearInterval(timer);
+        a.volume = 0;
+        const p = a.play();
+        // A rejected play() means the browser still blocks sound. The next touch tries again.
+        if (p) p.then(() => fadeTo(VOLUME, FADE_IN_MS)).catch(() => {});
+      },
+      pause() { fadeTo(0, FADE_OUT_MS, () => a.pause()); },
+    };
   }
+
+  // Fallback: Spotify's player. It has no volume control, so "mute" pauses and "unmute" carries on.
+  function spotify() {
+    let ctrl = null, atEnd = false;
+    window.onSpotifyIframeApiReady = (api) => {
+      api.createController($('#spotify-player'), { uri: TRACK, width: '100%', height: 80 }, (c) => {
+        ctrl = c;
+        c.addListener('ready', start);
+        c.addListener('playback_update', (e) => {
+          atEnd = e.data.duration > 0 && e.data.position >= e.data.duration - 500;
+          setPlaying(!e.data.isPaused);
+        });
+        start();
+      });
+    };
+    const s = document.createElement('script');
+    s.src = 'https://open.spotify.com/embed/iframe-api/v1';
+    s.async = true;
+    document.head.appendChild(s);
+    return {
+      usesBox: true,
+      start() { if (!ctrl || playing) return; if (started && !atEnd) ctrl.resume(); else ctrl.play(); },
+      pause() { if (ctrl) ctrl.pause(); },
+    };
+  }
+
   function setMuted(m) {
     muted = m;
     localStorage.setItem('music', m ? 'off' : 'on');
-    if (m && ctrl) ctrl.pause();
+    if (m && backend) backend.pause();
     show();
     start();
   }
 
-  window.onSpotifyIframeApiReady = (api) => {
-    api.createController($('#spotify-player'), { uri: TRACK, width: '100%', height: 80 }, (c) => {
-      ctrl = c;
-      c.addListener('ready', start);
-      c.addListener('playback_update', (e) => {
-        playing = !e.data.isPaused;
-        if (playing) started = true;
-        atEnd = e.data.duration > 0 && e.data.position >= e.data.duration - 500;
-        show();
-      });
-      start();
-    });
-  };
-  const s = document.createElement('script');
-  s.src = 'https://open.spotify.com/embed/iframe-api/v1';
-  s.async = true;
-  s.onerror = () => toast('🎵 Could not reach Spotify. No music this time.');
-  document.head.appendChild(s);
+  // Pick the song file when it is there, else Spotify. Then try to play straight away.
+  fetch(FILE, { method: 'HEAD' })
+    .then((r) => r.ok && /^audio\//.test(r.headers.get('content-type') || ''))
+    .catch(() => false)
+    .then((hasFile) => { backend = hasFile ? localFile() : spotify(); show(); start(); });
 
-  // The first click or key press anywhere is what lets the browser play sound.
+  // No prompt. If the browser blocked the first try, the first click or key press starts the song.
+  const touches = ['click', 'keydown', 'touchend'];
   const firstTouch = (e) => {
-    if (started) { removeEventListener('click', firstTouch, true); removeEventListener('keydown', firstTouch, true); return; }
+    if (started) return touches.forEach((n) => removeEventListener(n, firstTouch, true));
     if (e.target instanceof Element && e.target.closest('#music-btn, #music')) return;
     start();
   };
-  addEventListener('click', firstTouch, true);
-  addEventListener('keydown', firstTouch, true);
-  setTimeout(() => { if (!muted && !playing && !$('#boot')) toast('🎵 Click anywhere to start the music'); }, 2500);
+  touches.forEach((n) => addEventListener(n, firstTouch, true));
 
   btn.onclick = () => setMuted(!muted);
   show();
@@ -190,23 +233,13 @@ const MUSIC = (function music() {
   const finish = () => { box.classList.add('done'); setTimeout(() => box.remove(), 700); };
   if (sessionStorage.getItem('booted4') || reduced) return finish();
   sessionStorage.setItem('booted4', '1');
-  const skip = $('#skip-boot');
-  const enter = () => { removeEventListener('keydown', enter); finish(); };
   const tick = () => {
-    // The boot screen waits for one click or key press. Browsers only allow sound after that,
-    // and the MUSIC block above starts the song on it.
-    if (i >= lines.length) {
-      $('#boot-enter').hidden = false;
-      skip.hidden = true;
-      box.onclick = enter;
-      addEventListener('keydown', enter);
-      return;
-    }
+    if (i >= lines.length) return setTimeout(finish, 500); // enters by itself, no click needed
     log.textContent += lines[i++] + '\n';
     setTimeout(tick, 180 + Math.random() * 160);
   };
   tick();
-  skip.onclick = finish;
+  $('#skip-boot').onclick = finish;
 })();
 
 /* ---------------- TYPER ---------------- */
