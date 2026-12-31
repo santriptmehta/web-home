@@ -110,6 +110,8 @@ nav ul a:hover { color: var(--acc); }
 .window-bar i:nth-child(2) { background: var(--yellow); } .window-bar i:nth-child(3) { background: var(--green); }
 .window-bar span { margin-left: 10px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .code { padding: 20px; font-size: 14px; overflow-x: auto; }
+/* let the code card shrink to the phone screen; its code scrolls sideways inside the card */
+.hero-text, .hero-card { min-width: 0; }
 .avatar { position: absolute; right: -24px; bottom: -34px; width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 0 0 4px #ff3d9a; background: var(--bg2); cursor: pointer; transition: transform .3s; }
 .avatar:hover { transform: scale(1.08) rotate(-6deg); }
 .avatar.spin { animation: spin .8s ease; }
@@ -152,14 +154,24 @@ blockquote { border-left: 3px solid var(--acc); padding-left: 14px; color: var(-
 .commit-body li { margin: 4px 0; }
 
 /* loadout (skill pit) */
-#skill-pit { position: relative; height: 440px; border: 1px dashed var(--acc); border-radius: 10px; overflow: hidden; touch-action: none;
+/* touch-action: pan-y lets a finger scroll the page up and down from anywhere in the pit; sideways swipes still move chips */
+#skill-pit { position: relative; height: 440px; border: 1px dashed var(--acc); border-radius: 10px; overflow: hidden; touch-action: pan-y;
   background: linear-gradient(180deg, var(--bg2), color-mix(in srgb, var(--acc) 14%, var(--bg2))); }
 .skill { position: absolute; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 40px; background: var(--card); color: var(--fg); border: 1px solid var(--line); font-family: var(--mono); font-size: 13px; cursor: grab; user-select: none; white-space: nowrap; box-shadow: 0 4px 10px rgba(0, 0, 0, .25); }
 .skill img { width: 22px; height: 22px; object-fit: contain; pointer-events: none; }
 .skill .emo { font-size: 18px; line-height: 1; pointer-events: none; }
 .skill:hover { border-color: var(--acc2); }
 .skill:active { cursor: grabbing; border-color: var(--acc); }
-@media (max-width: 860px) { #skill-pit { height: 780px; } }
+.skill { touch-action: pan-y; }
+.touch-hint { display: none; }
+@media (hover: none) { .touch-hint { display: inline; } }
+/* phones: smaller chips, so the pit is shorter to scroll past */
+@media (max-width: 860px) {
+  #skill-pit { height: 500px; }
+  .skill { font-size: 11px; padding: 5px 10px; gap: 6px; }
+  .skill img { width: 16px; height: 16px; }
+  .skill .emo { font-size: 14px; }
+}
 
 /* heists (projects) */
 .filters { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }

@@ -383,7 +383,10 @@ $$('.commit').forEach((c) => {
       const [x, y] = pos(e);
       b.vx = x - lx; b.vy = y - ly; b.x += b.vx; b.y += b.vy; lx = x; ly = y;
     });
-    b.el.addEventListener('pointerup', () => { if (held === b) { b.drag = false; held = null; } });
+    // pointercancel fires on a phone when the swipe turns into a page scroll: let the chip go.
+    const drop = () => { if (held === b) { b.drag = false; held = null; } };
+    b.el.addEventListener('pointerup', drop);
+    b.el.addEventListener('pointercancel', drop);
   });
 
   // Shake the pit on double click
@@ -402,20 +405,28 @@ $$('.commit').forEach((c) => {
           if (b.x + b.w > W) { b.x = W - b.w; b.vx *= -BOUNCE; }
         }
       }
-      // simple pairwise push-apart so chips stack
-      for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++) {
-        const a = bodies[i], c = bodies[j];
-        const ox = Math.min(a.x + a.w, c.x + c.w) - Math.max(a.x, c.x);
-        const oy = Math.min(a.y + a.h, c.y + c.h) - Math.max(a.y, c.y);
-        if (ox > 0 && oy > 0) {
-          if (oy < ox) {
-            const s = a.y < c.y ? -1 : 1;
-            if (!a.drag) a.y += s * oy / 2; if (!c.drag) c.y -= s * oy / 2;
-            const v = (a.vy + c.vy) / 2; if (!a.drag) a.vy = v; if (!c.drag) c.vy = v;
-          } else {
-            const s = a.x < c.x ? -1 : 1;
-            if (!a.drag) a.x += s * ox / 2; if (!c.drag) c.x -= s * ox / 2;
+      // Push overlapping chips apart so they stack. Several passes per frame, each ending with a clamp
+      // to the pit, so a full pit settles into a readable pile and not chips lying on top of each other.
+      for (let pass = 0; pass < 6; pass++) {
+        for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++) {
+          const a = bodies[i], c = bodies[j];
+          const ox = Math.min(a.x + a.w, c.x + c.w) - Math.max(a.x, c.x);
+          const oy = Math.min(a.y + a.h, c.y + c.h) - Math.max(a.y, c.y);
+          if (ox > 0 && oy > 0) {
+            if (oy < ox) {
+              const s = a.y < c.y ? -1 : 1;
+              if (!a.drag) a.y += s * oy / 2; if (!c.drag) c.y -= s * oy / 2;
+              const v = (a.vy + c.vy) / 2; if (!a.drag) a.vy = v; if (!c.drag) c.vy = v;
+            } else {
+              const s = a.x < c.x ? -1 : 1;
+              if (!a.drag) a.x += s * ox / 2; if (!c.drag) c.x -= s * ox / 2;
+            }
           }
+        }
+        for (const b of bodies) {
+          if (b.drag) continue;
+          b.x = Math.max(0, Math.min(W - b.w, b.x));
+          b.y = Math.max(0, Math.min(H - b.h, b.y));
         }
       }
       for (const b of bodies) b.el.style.transform = `translate(${b.x}px, ${b.y}px)`;
