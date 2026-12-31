@@ -117,14 +117,18 @@ const JOKES = [
 /* ---------------- MUSIC ---------------- */
 // Music is on by default and fades in slowly. The top-bar button mutes it and remembers the choice.
 // It plays media/song.mp3 when that file exists: your own copy of the song. This repo does not ship one.
-// Without the file it falls back to Spotify's small player, which plays a 30-second preview.
+// Without the file it plays the song through YouTube's own player. The player is kept off screen,
+// so only the sound is there. YouTube's rules for embedded players ask for a visible player.
+// YouTube refuses music when the page address is a bare number such as 127.0.0.1.
+// It plays from http://localhost:8080 and from a real site address.
 // Browsers block sound until the visitor's first click or key press. The page asks for nothing:
 // it tries at once, and if the browser says no, it tries again quietly on that first touch.
 const MUSIC = (function music() {
   const FILE = 'media/song.mp3';
-  const TRACK = 'spotify:track:1bRWSJwUGWCsOih08iFFTV'; // Justice - Flower In A Hurricane
+  const VIDEO = 'vUw0fWWWP1Y'; // Justice - Flower In A Hurricane, the audio upload on the Justice channel
   const VOLUME = 0.6, FADE_IN_MS = 8000, FADE_OUT_MS = 600;
-  const btn = $('#music-btn'), box = $('#music');
+  const START_AT = 60; // seconds into the song where it starts playing
+  const btn = $('#music-btn');
   let backend = null, started = false, playing = false;
   let muted = localStorage.getItem('music') === 'off';
 
@@ -132,7 +136,6 @@ const MUSIC = (function music() {
     btn.textContent = muted ? '🔇' : '🔊';
     btn.title = muted ? 'Turn the music on' : 'Mute the music';
     btn.classList.toggle('playing', playing && !muted);
-    box.classList.toggle('open', Boolean(backend && backend.usesBox) && !muted);
   }
   const setPlaying = (p) => { playing = p; if (p) started = true; show(); };
   const start = () => { if (!muted && backend) backend.start(); };
@@ -142,6 +145,7 @@ const MUSIC = (function music() {
     const a = new Audio(FILE);
     a.preload = 'auto';
     a.volume = 0;
+    a.currentTime = START_AT;
     let timer = null;
     function fadeTo(target, ms, then) {
       clearInterval(timer);
@@ -155,7 +159,6 @@ const MUSIC = (function music() {
     a.addEventListener('playing', () => setPlaying(true));
     a.addEventListener('pause', () => setPlaying(false));
     return {
-      usesBox: false,
       start() {
         if (!a.paused) return fadeTo(VOLUME, FADE_IN_MS); // it was fading out: turn it back up
         clearInterval(timer);
@@ -168,28 +171,51 @@ const MUSIC = (function music() {
     };
   }
 
-  // Fallback: Spotify's player. It has no volume control, so "mute" pauses and "unmute" carries on.
-  function spotify() {
-    let ctrl = null, atEnd = false;
-    window.onSpotifyIframeApiReady = (api) => {
-      api.createController($('#spotify-player'), { uri: TRACK, width: '100%', height: 80 }, (c) => {
-        ctrl = c;
-        c.addListener('ready', start);
-        c.addListener('playback_update', (e) => {
-          atEnd = e.data.duration > 0 && e.data.position >= e.data.duration - 500;
-          setPlaying(!e.data.isPaused);
-        });
-        start();
+  // YouTube's own player. It has a volume control, so the song fades in and out here too.
+  function youtube() {
+    let player = null, ready = false, timer = null, vol = 0;
+    function fadeTo(target, ms, then) {
+      clearInterval(timer);
+      const from = vol, t0 = Date.now();
+      timer = setInterval(() => {
+        const k = Math.min(1, (Date.now() - t0) / ms);
+        vol = from + (target - from) * k;
+        player.setVolume(Math.round(vol * 100));
+        if (k === 1) { clearInterval(timer); if (then) then(); }
+      }, 100);
+    }
+    window.onYouTubeIframeAPIReady = () => {
+      player = new YT.Player('yt-player', {
+        width: 300, height: 200, videoId: VIDEO,
+        playerVars: { playsinline: 1, rel: 0, start: START_AT },
+        events: {
+          onReady: () => { ready = true; start(); },
+          onStateChange: (e) => {
+            const on = e.data === YT.PlayerState.PLAYING;
+            if (on && !playing) fadeTo(VOLUME, FADE_IN_MS);
+            setPlaying(on);
+          },
+          onError: () => toast(/^[\d.]+$|:/.test(location.hostname)
+            ? `🎵 YouTube blocks music on number addresses. Open http://localhost:${location.port} instead.`
+            : '🎵 YouTube would not play the song here.', 6000),
+        },
       });
     };
     const s = document.createElement('script');
-    s.src = 'https://open.spotify.com/embed/iframe-api/v1';
+    s.src = 'https://www.youtube.com/iframe_api';
     s.async = true;
     document.head.appendChild(s);
     return {
-      usesBox: true,
-      start() { if (!ctrl || playing) return; if (started && !atEnd) ctrl.resume(); else ctrl.play(); },
-      pause() { if (ctrl) ctrl.pause(); },
+      start() {
+        if (!ready) return;
+        if (playing) return fadeTo(VOLUME, FADE_IN_MS); // it was fading out: turn it back up
+        clearInterval(timer);
+        vol = 0;
+        player.unMute();
+        player.setVolume(0);
+        player.playVideo(); // ignored by the browser until the visitor's first click or key press
+      },
+      pause() { if (ready) fadeTo(0, FADE_OUT_MS, () => player.pauseVideo()); },
     };
   }
 
@@ -201,17 +227,17 @@ const MUSIC = (function music() {
     start();
   }
 
-  // Pick the song file when it is there, else Spotify. Then try to play straight away.
+  // Pick the song file when it is there, else YouTube. Then try to play straight away.
   fetch(FILE, { method: 'HEAD' })
     .then((r) => r.ok && /^audio\//.test(r.headers.get('content-type') || ''))
     .catch(() => false)
-    .then((hasFile) => { backend = hasFile ? localFile() : spotify(); show(); start(); });
+    .then((hasFile) => { backend = hasFile ? localFile() : youtube(); show(); start(); });
 
   // No prompt. If the browser blocked the first try, the first click or key press starts the song.
   const touches = ['click', 'keydown', 'touchend'];
   const firstTouch = (e) => {
     if (started) return touches.forEach((n) => removeEventListener(n, firstTouch, true));
-    if (e.target instanceof Element && e.target.closest('#music-btn, #music')) return;
+    if (e.target instanceof Element && e.target.closest('#music-btn')) return;
     start();
   };
   touches.forEach((n) => addEventListener(n, firstTouch, true));
@@ -357,7 +383,10 @@ $$('.commit').forEach((c) => {
       const [x, y] = pos(e);
       b.vx = x - lx; b.vy = y - ly; b.x += b.vx; b.y += b.vy; lx = x; ly = y;
     });
-    b.el.addEventListener('pointerup', () => { if (held === b) { b.drag = false; held = null; } });
+    // pointercancel fires on a phone when the swipe turns into a page scroll: let the chip go.
+    const drop = () => { if (held === b) { b.drag = false; held = null; } };
+    b.el.addEventListener('pointerup', drop);
+    b.el.addEventListener('pointercancel', drop);
   });
 
   // Shake the pit on double click
@@ -376,20 +405,28 @@ $$('.commit').forEach((c) => {
           if (b.x + b.w > W) { b.x = W - b.w; b.vx *= -BOUNCE; }
         }
       }
-      // simple pairwise push-apart so chips stack
-      for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++) {
-        const a = bodies[i], c = bodies[j];
-        const ox = Math.min(a.x + a.w, c.x + c.w) - Math.max(a.x, c.x);
-        const oy = Math.min(a.y + a.h, c.y + c.h) - Math.max(a.y, c.y);
-        if (ox > 0 && oy > 0) {
-          if (oy < ox) {
-            const s = a.y < c.y ? -1 : 1;
-            if (!a.drag) a.y += s * oy / 2; if (!c.drag) c.y -= s * oy / 2;
-            const v = (a.vy + c.vy) / 2; if (!a.drag) a.vy = v; if (!c.drag) c.vy = v;
-          } else {
-            const s = a.x < c.x ? -1 : 1;
-            if (!a.drag) a.x += s * ox / 2; if (!c.drag) c.x -= s * ox / 2;
+      // Push overlapping chips apart so they stack. Several passes per frame, each ending with a clamp
+      // to the pit, so a full pit settles into a readable pile and not chips lying on top of each other.
+      for (let pass = 0; pass < 6; pass++) {
+        for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++) {
+          const a = bodies[i], c = bodies[j];
+          const ox = Math.min(a.x + a.w, c.x + c.w) - Math.max(a.x, c.x);
+          const oy = Math.min(a.y + a.h, c.y + c.h) - Math.max(a.y, c.y);
+          if (ox > 0 && oy > 0) {
+            if (oy < ox) {
+              const s = a.y < c.y ? -1 : 1;
+              if (!a.drag) a.y += s * oy / 2; if (!c.drag) c.y -= s * oy / 2;
+              const v = (a.vy + c.vy) / 2; if (!a.drag) a.vy = v; if (!c.drag) c.vy = v;
+            } else {
+              const s = a.x < c.x ? -1 : 1;
+              if (!a.drag) a.x += s * ox / 2; if (!c.drag) c.x -= s * ox / 2;
+            }
           }
+        }
+        for (const b of bodies) {
+          if (b.drag) continue;
+          b.x = Math.max(0, Math.min(W - b.w, b.x));
+          b.y = Math.max(0, Math.min(H - b.h, b.y));
         }
       }
       for (const b of bodies) b.el.style.transform = `translate(${b.x}px, ${b.y}px)`;
@@ -829,6 +866,6 @@ $('#year').textContent = new Date().getFullYear();
 let leftAt = 0;
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { leftAt = Date.now(); document.title = '👀 Come back! Bugs miss you'; }
-  else { document.title = 'Santript Mehta VI · Portfolio'; if (Date.now() - leftAt > 3000) toast('👋 Welcome back! Did you refill your tea?'); }
+  else { document.title = 'Santript Mehta · Portfolio'; if (Date.now() - leftAt > 3000) toast('👋 Welcome back! Did you refill your tea?'); }
 });
 console.log('%c👋 Hey, fellow dev! Snooping the console? Respect.\n%cType help in the on-page terminal, or try the Konami code.', 'font-size:16px;color:#7ee787', 'color:#79c0ff');
